@@ -1,466 +1,28 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diogo Paim - Especialista em Pricing e GTM</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0b1220;
-      color: #ffffff;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: min(1200px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Navbar fixa */
-    .navbar {
-      background: rgba(11, 18, 32, 0.95);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #22c55e;
-    }
-
-    .brand-text strong {
-      display: block;
-      font-size: 16px;
-      line-height: 1.2;
-    }
-
-    .brand-text span {
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      font-size: 14px;
-      color: #cbd5e1;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a:hover {
-      color: #22c55e;
-    }
-
-    .section {
-      padding: 64px 0;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0b1220, #111827, #1f2937);
-      padding: 64px 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .badge-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .badge {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: #d1d5db;
-    }
-
-    h1 {
-      font-size: 46px;
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    h3 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    p.lead {
-      color: #cbd5e1;
-      font-size: 18px;
-      max-width: 720px;
-      margin-bottom: 24px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: bold;
-      transition: 0.2s ease;
-      font-size: 14px;
-    }
-
-    .btn-primary {
-      background: #22c55e;
-      color: #081018;
-    }
-
-    .btn-primary:hover {
-      background: #16a34a;
-    }
-
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,0.22);
-      color: #fff;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255,255,255,0.08);
-    }
-
-    .hero-image {
-      text-align: center;
-    }
-
-    .hero-image img {
-      width: 100%;
-      max-width: 360px;
-      border-radius: 22px;
-      border: 2px solid rgba(34, 197, 94, 0.35);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .stat-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 26px;
-      color: #22c55e;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      text-align: center;
-      color: #cbd5e1;
-      max-width: 800px;
-      margin: 0 auto 32px;
-    }
-
-    .platforms {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .platform {
-      background: rgba(255,255,255,0.05);
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #e5e7eb;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
+<style>
+    /* Ajuste específico para capas verticais de livros sem corte */
     .cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
-    }
-
-    .card {
-      background: #111827;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-      display: flex;
-      flex-direction: column;
     }
 
     .book-cover {
       width: 100%;
-      height: 220px;
-      object-fit: cover;
+      height: 290px;
+      object-fit: contain;
+      background: #0b1220;
       border-radius: 12px;
+      padding: 8px;
       margin-bottom: 16px;
-      background: #1f2937;
-    }
-
-    .card small {
-      display: inline-block;
-      margin-bottom: 6px;
-      color: #22c55e;
-      font-weight: bold;
-    }
-
-    .card p {
-      color: #cbd5e1;
-      margin: 10px 0 16px;
-      flex-grow: 1;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .link-pill {
-      font-size: 13px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #e5e7eb;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      transition: 0.2s;
-    }
-
-    .link-pill:hover {
-      background: #22c55e;
-      color: #081018;
-      font-weight: bold;
-    }
-
-    .template-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin: 24px 0 32px;
-    }
-
-    .template-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .template-card {
-      background: #111827;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: bold;
-      color: #0b1220;
-      background: #facc15;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .template-card h4 {
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-
-    .template-card p {
-      color: #cbd5e1;
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
-
-    .cta-box {
-      margin-top: 36px;
-      text-align: center;
-      padding: 32px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(34,197,94,0.16), rgba(59,130,246,0.14));
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .tip {
-      background: #111827;
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 18px;
-      border-radius: 14px;
-      text-align: center;
-      font-weight: 600;
-      color: #e5e7eb;
-      font-size: 14px;
-    }
-
-    .final-cta {
-      text-align: center;
-      background: linear-gradient(180deg, #0b1220, #111827);
-    }
-
-    footer {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 24px 0;
-      text-align: center;
-      color: #94a3b8;
-      font-size: 14px;
-    }
-
-    @media (max-width: 1024px) {
-      .hero-grid,
-      .cards,
-      .template-grid,
-      .tips-grid,
-      .stats,
-      .template-stats {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      h1 { font-size: 34px; }
-      h2 { font-size: 26px; }
-      .hero-grid,
-      .cards,
-      .template-grid,
-      .tips-grid,
-      .stats,
-      .template-stats {
-        grid-template-columns: 1fr;
-      }
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
   </style>
-</head>
-<body>
-
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        <img src="https://media.licdn.com/dms/image/v2/D4D03AQGg0pmvygVbBQ/profile-displayphoto-crop_800_800/B4DaBdg.K6KkAI-/0/1788275320478?e=1799280000&v=beta&t=NxRowwC06_e5FhAiSLLm5Kzl1wO6x45QabkFqKpoXtA" alt="Diogo Paim" />
-        <div class="brand-text">
-          <strong>Diogo Paim</strong>
-          <span>Pricing &amp; GTM</span>
-        </div>
-      </div>
-      <div class="nav-links">
-        <a href="#produtos">Livros</a>
-        <a href="#templates">Templates Power BI</a>
-        <a href="#dicas">Dicas</a>
-        <a href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Linktree</a>
-      </div>
-      <a class="btn btn-primary" href="#produtos">Ver Catálogo</a>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="badge-list">
-          <span class="badge">Vendas</span>
-          <span class="badge">B2B</span>
-          <span class="badge">Benchmarking</span>
-          <span class="badge">Pricing Vertical</span>
-          <span class="badge">Pipeline</span>
-          <span class="badge">Estratégia</span>
-        </div>
-
-        <h1>Diogo Paim</h1>
-        <h3 style="color:#34d399;">Especialista em Pricing, GTM e Estratégia de Vendas</h3>
-        <p class="lead">
-          Aprenda as estratégias que usei para vender com margem, dominar o pricing
-          e lançar produtos com sucesso no mercado.
-        </p>
-
-        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 18px;">
-          <a class="btn btn-primary" href="#produtos">Explorar Produtos</a>
-          <a class="btn btn-outline" href="https://www.instagram.com/diogo.oproprio" target="_blank" rel="noopener">Instagram do Autor</a>
-          <a class="btn btn-outline" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Lnk.Bio</a>
-        </div>
-
-        <div class="stats">
-          <div class="stat-card"><strong>10+</strong><span>Produtos</span></div>
-          <div class="stat-card"><strong>3</strong><span>Categorias</span></div>
-          <div class="stat-card"><strong>5+</strong><span>Plataformas</span></div>
-        </div>
-      </div>
-
-      <div class="hero-image">
-        <img src="https://media.licdn.com/dms/image/v2/D4D03AQGg0pmvygVbBQ/profile-displayphoto-crop_800_800/B4DaBdg.K6KkAI-/0/1788275320478?e=1799280000&v=beta&t=NxRowwC06_e5FhAiSLLm5Kzl1wO6x45QabkFqKpoXtA" alt="Diogo Paim" />
-      </div>
-    </div>
-  </header>
 
   <section class="section" id="produtos">
     <div class="container">
-      <h2 class="section-title">Meus Produtos e Cursos</h2>
+      <h2 class="section-title">Meus Livros e Publicações</h2>
       <p class="section-subtitle">
-        Acesso direto às estratégias comprovadas para vender com margem, dominar pricing e lançar produtos com sucesso.
+        Acesso direto às estratégias comprovadas para vender com margem, dominar pricing, lançar produtos e aplicar dados e IA na prática.
       </p>
 
       <div class="platforms">
@@ -472,8 +34,9 @@
       </div>
 
       <div class="cards">
+        <!-- 1. Vender com Margem -->
         <article class="card">
-          <img class="book-cover" src="https://cdn2.lnk.bi/uploads/12629544_20260309091351135-1024.jpg?lu=2026-09-23+20%3A21%3A06" alt="Vender com Margem" />
+          <img class="book-cover" src="https://s3.amazonaws.com/media.clubedeautores.com.br/cover_images/960806/big_cover_front.png" alt="Capa do livro Vender com Margem" />
           <small>Vendas</small>
           <h3>Vender com Margem</h3>
           <p>Aprenda estratégias comprovadas para vender seus produtos com maior margem de lucro em diferentes plataformas.</p>
@@ -482,28 +45,56 @@
             <a class="link-pill" href="https://a.co/d/04uK2L7L" target="_blank" rel="noopener">Amazon (Capa Comum)</a>
             <a class="link-pill" href="https://produto.mercadolivre.com.br/MLB-6365754782" target="_blank" rel="noopener">Mercado Livre</a>
             <a class="link-pill" href="https://www.livrariadabok2.com.br/vender-com-margem" target="_blank" rel="noopener">Bok2 Livraria</a>
-            <a class="link-pill" href="https://clubedeautores.com.br/books/search?where=books-search&amp;what=Diogo+Paim+Gon%C3%A7alves+" target="_blank" rel="noopener">Clube de Autores</a>
+            <a class="link-pill" href="https://clubedeautores.com.br/livro/vender-com-margem" target="_blank" rel="noopener">Clube de Autores</a>
           </div>
         </article>
 
+        <!-- 2. Go to Market (GTM) -->
         <article class="card">
-          <img class="book-cover" src="https://cdn2.lnk.bi/uploads/14407990_20260924042228248-1024.jpg?lu=2026-09-23+20%3A22%3A31" alt="Inteligência de Mercado e Pricing Estratégico" />
-          <small>Pricing</small>
-          <h3>Inteligência de Mercado e Pricing Estratégico</h3>
-          <p>Domine as técnicas de análise de mercado e precificação estratégica para maximizar seus lucros.</p>
-          <strong>Acessar via catálogo:</strong>
-          <div class="links">
-            <a class="link-pill" href="https://clubedeautores.com.br/books/search?where=books-search&amp;what=Diogo+Paim+Gon%C3%A7alves+" target="_blank" rel="noopener">Clube de Autores</a>
-            <a class="link-pill" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Ver no Lnk.Bio</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <img class="book-cover" src="https://cdn2.lnk.bi/uploads/12680600_20260309091128600-1024.jpg?lu=2026-09-23+20%3A21%3A06" alt="Go to Market (GTM)" />
+          <img class="book-cover" src="https://s3.amazonaws.com/media.clubedeautores.com.br/cover_images/960138/big_cover_front.png" alt="Capa do livro Go to Market (GTM)" />
           <small>Go to Market</small>
           <h3>Go to Market (GTM)</h3>
           <p>Estratégia completa de Go to Market para lançar seus produtos com sucesso no mercado.</p>
-          <strong>Acessar via catálogo:</strong>
+          <strong>Links diretos do produto:</strong>
+          <div class="links">
+            <a class="link-pill" href="https://clubedeautores.com.br/livro/go-to-market-gtm-industrial" target="_blank" rel="noopener">Clube de Autores</a>
+            <a class="link-pill" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Ver no Lnk.Bio</a>
+          </div>
+        </article>
+
+        <!-- 3. Inteligência de Mercado e Pricing Estratégico -->
+        <article class="card">
+          <img class="book-cover" src="https://s3.amazonaws.com/media.clubedeautores.com.br/cover_images/961024/big_cover_front.png" alt="Capa do livro Inteligência de Mercado e Pricing Estratégico" />
+          <small>Pricing</small>
+          <h3>Inteligência de Mercado e Pricing Estratégico</h3>
+          <p>Domine as técnicas de análise de mercado e precificação estratégica para maximizar seus lucros.</p>
+          <strong>Links diretos do produto:</strong>
+          <div class="links">
+            <a class="link-pill" href="https://hotmart.com/pt-br/marketplace/produtos/inteligencia-de-mercado-e-pricing-estrategico/C104791591O" target="_blank" rel="noopener">Hotmart</a>
+            <a class="link-pill" href="https://clubedeautores.com.br/books/search?where=books-search&amp;what=Diogo+Paim+Gon%C3%A7alves+" target="_blank" rel="noopener">Clube de Autores</a>
+          </div>
+        </article>
+
+        <!-- 4. Inteligência Artificial no Trabalho -->
+        <article class="card">
+          <img class="book-cover" src="https://s3.amazonaws.com/media.clubedeautores.com.br/cover_images/961024/big_cover_front.png" alt="Capa do livro Inteligência Artificial no Trabalho" />
+          <small>Inteligência Artificial</small>
+          <h3>Inteligência Artificial no Trabalho</h3>
+          <p>Aplicações práticas de inteligência artificial para aumentar produtividade, análise e tomada de decisão.</p>
+          <strong>Links diretos do produto:</strong>
+          <div class="links">
+            <a class="link-pill" href="https://clubedeautores.com.br/books/search?where=books-search&amp;what=Diogo+Paim+Gon%C3%A7alves+" target="_blank" rel="noopener">Clube de Autores</a>
+            <a class="link-pill" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Ver no Lnk.Bio</a>
+          </div>
+        </article>
+
+        <!-- 5. Power BI e KPIs -->
+        <article class="card">
+          <img class="book-cover" src="https://s3.amazonaws.com/media.clubedeautores.com.br/cover_images/961024/big_cover_front.png" alt="Capa do livro Power BI e KPIs na Prática" />
+          <small>Dados &amp; BI</small>
+          <h3>Power BI e KPIs na Prática</h3>
+          <p>Da gestão de dados à decisão estratégica em operações B2B e B2C com indicadores acionáveis.</p>
+          <strong>Links diretos do produto:</strong>
           <div class="links">
             <a class="link-pill" href="https://clubedeautores.com.br/books/search?where=books-search&amp;what=Diogo+Paim+Gon%C3%A7alves+" target="_blank" rel="noopener">Clube de Autores</a>
             <a class="link-pill" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Ver no Lnk.Bio</a>
@@ -512,95 +103,3 @@
       </div>
     </div>
   </section>
-
-  <section class="section" id="templates">
-    <div class="container">
-      <p style="text-align:center; color:#22c55e; font-weight:bold; margin-bottom:8px;">Novo: Templates Power BI</p>
-      <h2 class="section-title">Templates Power BI Otimizados</h2>
-      <p class="section-subtitle">
-        Dashboards estratégicos prontos para usar. Modelos testados e otimizados para converter dados em insights acionáveis.
-      </p>
-
-      <div class="template-stats">
-        <div class="stat-card"><strong>23+</strong><span>Templates Disponíveis</span></div>
-        <div class="stat-card"><strong>24</strong><span>Categorias de Negócio</span></div>
-        <div class="stat-card"><strong>100%</strong><span>Prontos para Usar</span></div>
-      </div>
-
-      <div class="template-grid">
-        <div class="template-card">
-          <span class="tag">Bestseller</span>
-          <h4>Template Power BI / Modelo 01</h4>
-          <p>Template Power BI otimizado para conversão e KPIs comerciais.</p>
-          <a class="btn btn-primary" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Acessar Template</a>
-        </div>
-        <div class="template-card">
-          <span class="tag">Popular</span>
-          <h4>Template Power BI / Modelo 02</h4>
-          <p>Template Power BI otimizado para acompanhamento de metas.</p>
-          <a class="btn btn-primary" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Acessar Template</a>
-        </div>
-        <div class="template-card">
-          <h4>Template Power BI / Modelo 03</h4>
-          <p>Template Power BI otimizado para análise de margem e pricing.</p>
-          <a class="btn btn-primary" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Acessar Template</a>
-        </div>
-        <div class="template-card">
-          <span class="tag">Top</span>
-          <h4>Template Power BI / Modelo 04</h4>
-          <p>Template Power BI otimizado para funil de vendas B2B.</p>
-          <a class="btn btn-primary" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Acessar Template</a>
-        </div>
-      </div>
-
-      <div class="cta-box">
-        <h3>Pronto para Transformar Seus Dados?</h3>
-        <p style="color:#dbeafe; margin: 10px 0 20px;">
-          Escolha um template, customize conforme sua necessidade e comece a gerar insights em minutos.
-        </p>
-        <a class="btn btn-primary" href="https://lnk.bio/Diogopaim_linktree" target="_blank" rel="noopener">Explorar Todos os Templates</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="dicas">
-    <div class="container">
-      <p style="text-align:center; color:#22c55e; font-weight:bold; margin-bottom:8px;">Novo: Curiosidades</p>
-      <h2 class="section-title">Dicas do Dia a Dia</h2>
-      <p class="section-subtitle">Confira insights rápidos sobre negócios, vendas e estratégia comercial.</p>
-
-      <div class="tips-grid">
-        <div class="tip">Estratégia Comercial</div>
-        <div class="tip">Inteligência de Mercado</div>
-        <div class="tip">Fechamento de Vendas</div>
-        <div class="tip">Dicas de Negócios</div>
-        <div class="tip">Insights do Dia</div>
-      </div>
-
-      <div style="text-align:center; margin-top:28px;">
-        <a class="btn btn-outline" href="https://www.instagram.com/diogo.oproprio" target="_blank" rel="noopener">Veja Mais no Instagram</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section final-cta">
-    <div class="container">
-      <h2>Pronto para Transformar Seu Negócio?</h2>
-      <p class="section-subtitle">
-        Explore todos os meus produtos e aprenda as estratégias que funcionam.
-      </p>
-      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-        <a class="btn btn-primary" href="#produtos">Ver Todos os Produtos</a>
-        <a class="btn btn-outline" href="https://www.instagram.com/diogo.oproprio" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 Diogo Paim. Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-</body>
-</html>
